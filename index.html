@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебный интернет-магазин одежды">
+  <title>Главная — Study Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html">Study Shop</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
+<li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+<li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero__content">
+        <p class="hero__eyebrow">Новая коллекция</p>
+        <h1 class="hero__title">Одежда для города и отдыха</h1>
+        <p class="hero__text">Учебный интернет-магазин с понятным каталогом и удобной формой заказа.</p>
+        <a class="button" href="catalog.html">Перейти в каталог</a>
+      </div>
+    </section>
+    <section class="section" id="advantages">
+      <div class="container">
+        <h2 class="section__title">Преимущества</h2>
+        <ul class="advantages">
+          <li class="advantages__item">Понятная структура</li>
+          <li class="advantages__item">Адаптивная вёрстка</li>
+          <li class="advantages__item">Доступный интерфейс</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" id="popular">
+      <div class="container">
+        <h2 class="section__title">Популярные товары</h2>
+        <div class="products-grid">
+          <article class="product-card"><h3 class="product-card__title">Городская куртка</h3><p>8 990 ₽</p><button class="button order-button" type="button" data-product="Городская куртка">Заказать</button></article>
+          <article class="product-card"><h3 class="product-card__title">Спортивный комплект</h3><p>7 490 ₽</p><button class="button order-button" type="button" data-product="Спортивный комплект">Заказать</button></article>
+          <article class="product-card"><h3 class="product-card__title">Тёплое худи</h3><p>4 990 ₽</p><button class="button order-button" type="button" data-product="Тёплое худи">Заказать</button></article>
+        </div>
+      </div>
+    </section>
+    <dialog class="modal" id="order-dialog">
+      <form class="order-form" id="order-form" method="dialog" novalidate>
+        <button class="modal__close" type="button" aria-label="Закрыть">×</button>
+        <h2>Оформить заявку</h2>
+        <input id="product" name="product" type="hidden">
+        <label for="name">Имя</label>
+        <input id="name" name="name" required minlength="2">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" required>
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" required pattern="[+0-9 ()-]{7,}">
+        <button class="button" type="submit">Отправить</button>
+        <p class="form-message" role="status"></p>
+      </form>
+    </dialog>
+  </main>
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <p>© 2026 Study Shop</p>
+      <a href="mailto:shop@example.com">shop@example.com</a>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебный интернет-магазин одежды">
+  <title>Каталог — Study Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html">Study Shop</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+<li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+<li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>Каталог</span></nav>
+        <h1 class="section__title">Каталог</h1>
+        <div class="catalog-controls" aria-label="Управление каталогом">
+          <label>Поиск <input id="search-input" type="search" placeholder="Название товара"></label>
+          <label>Категория <select id="category-select"><option value="all">Все</option><option value="Одежда">Одежда</option></select></label>
+          <label>Сортировка <select id="sort-select"><option value="default">По умолчанию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="title">По названию</option></select></label>
+        </div>
+        <p id="catalog-summary" aria-live="polite"></p>
+        <div class="products-grid" id="catalog-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <p>© 2026 Study Shop</p>
+      <a href="mailto:shop@example.com">shop@example.com</a>
+    </div>
+  </footer>
+  <script type="module" src="js/catalog.js"></script>
+</body>
+</html>
