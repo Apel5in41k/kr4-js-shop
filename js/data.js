@@ -1,31 +1,66 @@
-export const products = [
-  { id: 1, title: 'Городская куртка', category: 'Одежда', price: 8990, isAvailable: true },
-  { id: 2, title: 'Серый спортивный комплект', category: 'Одежда', price: 7490, isAvailable: true },
-  { id: 3, title: 'Чёрный утеплённый комплект', category: 'Одежда', price: 9290, isAvailable: true },
-  { id: 4, title: 'Повседневный бомбер', category: 'Одежда', price: 6790, isAvailable: true },
-  { id: 5, title: 'Бордовая куртка', category: 'Одежда', price: 8490, isAvailable: false },
-  { id: 6, title: 'Тёмно-синее худи', category: 'Одежда', price: 4990, isAvailable: true },
-  { id: 7, title: 'Синяя ветровка', category: 'Одежда', price: 7290, isAvailable: true },
-  { id: 8, title: 'Утеплённая синяя куртка', category: 'Одежда', price: 8190, isAvailable: true },
+const products = [
+  {
+    id: 1,
+    title: "Серый спортивный комплект",
+    category: "sport",
+    price: 8900,
+    isAvailable: true,
+    image: "images/outfit-gray.jpg",
+  },
+  {
+    id: 2,
+    title: "Светлый комплект с жилетом",
+    category: "sport",
+    price: 9500,
+    isAvailable: true,
+    image: "images/outfit-light.jpg",
+  },
+  {
+    id: 3,
+    title: "Чёрный комплект с жилетом",
+    category: "sport",
+    price: 8400,
+    isAvailable: true,
+    image: "images/outfit-black.jpg",
+  },
+  {
+    id: 4,
+    title: "Бордовый городской комплект",
+    category: "outerwear",
+    price: 11900,
+    isAvailable: true,
+    image: "images/outfit-blue.jpg",
+  },
+  {
+    id: 5,
+    title: "Тёмно-синий повседневный комплект",
+    category: "casual",
+    price: 7900,
+    isAvailable: true,
+    image: "images/outfit-navy.jpg",
+  },
+  {
+    id: 6,
+    title: "Серый комплект с худи",
+    category: "casual",
+    price: 7200,
+    isAvailable: false,
+    image: "images/outfit-gray.jpg",
+  },
+  {
+    id: 7,
+    title: "Синий пуховик",
+    category: "outerwear",
+    price: 12500,
+    isAvailable: true,
+    image: "images/outfit-blue.jpg",
+  },
+  {
+    id: 8,
+    title: "Чёрный утеплённый жилет",
+    category: "outerwear",
+    price: 6800,
+    isAvailable: true,
+    image: "images/outfit-black.jpg",
+  },
 ];
-
-export function searchProducts(items, query) {
-  const normalized = query.trim().toLowerCase();
-  return items.filter((product) => product.title.toLowerCase().includes(normalized));
-}
-
-export function filterProducts(items, category) {
-  return category === 'all' ? items : items.filter((product) => product.category === category);
-}
-
-export function sortProducts(items, sort) {
-  const copy = [...items];
-  if (sort === 'price-asc') copy.sort((a, b) => a.price - b.price);
-  if (sort === 'price-desc') copy.sort((a, b) => b.price - a.price);
-  if (sort === 'title') copy.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
-  return copy;
-}
-
-export function getAveragePrice(items) {
-  return items.length ? items.reduce((sum, product) => sum + product.price, 0) / items.length : 0;
-}

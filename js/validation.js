@@ -1,17 +1,41 @@
-const form = document.querySelector('#order-form');
-if (form) {
-  const message = form.querySelector('.form-message');
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const name = form.elements.name.value.trim();
-    const email = form.elements.email.value.trim();
-    const phone = form.elements.phone.value.trim();
-    const errors = [];
-    if (name.length < 2) errors.push('Введите имя не короче двух символов.');
-    if (!/^\S+@\S+\.\S+$/.test(email)) errors.push('Введите корректный e-mail.');
-    if (phone.replace(/\D/g, '').length < 7) errors.push('Введите корректный телефон.');
-    message.classList.toggle('form-message--error', errors.length > 0);
-    message.textContent = errors.length ? errors.join(' ') : 'Заявка успешно отправлена.';
-    if (!errors.length) form.reset();
+const orderForm = document.querySelector("#order-form");
+const successMessage = document.querySelector("#success-message");
+
+function showError(fieldName, message) {
+  document.querySelector(`#${fieldName}-error`).textContent = message;
+}
+
+function clearErrors() {
+  document.querySelectorAll(".form-error").forEach((element) => {
+    element.textContent = "";
   });
 }
+
+orderForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  clearErrors();
+  successMessage.textContent = "";
+
+  const name = orderForm.elements.name.value.trim();
+  const email = orderForm.elements.email.value.trim();
+  const phone = orderForm.elements.phone.value.trim();
+  let isValid = true;
+
+  if (name.length < 2) {
+    showError("name", "Введите имя не короче двух символов.");
+    isValid = false;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showError("email", "Введите корректный e-mail.");
+    isValid = false;
+  }
+  if (!/^\+?[\d\s()-]{10,}$/.test(phone)) {
+    showError("phone", "Введите корректный номер телефона.");
+    isValid = false;
+  }
+
+  if (isValid) {
+    successMessage.textContent = "Заявка подготовлена. Мы свяжемся с вами.";
+    orderForm.reset();
+  }
+});

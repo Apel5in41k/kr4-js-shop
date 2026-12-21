@@ -1,35 +1,51 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Учебный интернет-магазин одежды">
-  <title>Корзина — Study Shop</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="site-logo" href="index.html">Study Shop</a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-<li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-<li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main>
-<section class="section"><div class="container"><h1>Корзина</h1><p>Добавленные товары сохраняются в браузере.</p><a class="button" href="order.html">Оформить заказ</a></div></section>
-  </main>
-  <footer class="site-footer" id="contacts">
-    <div class="container">
-      <p>© 2026 Study Shop</p>
-      <a href="mailto:shop@example.com">shop@example.com</a>
-    </div>
-  </footer>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Корзина</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html">Учебный магазин</a>
+        <nav class="site-nav">
+          <a href="index.html">Главная</a>
+          <a href="catalog.html">Каталог</a>
+          <a href="cart.html"
+            >Корзина <span class="cart-badge" data-cart-count>0</span></a
+          >
+          <a href="order.html">Заявка</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+      </div>
+    </header>
+    <main class="section">
+      <div class="container">
+        <h1>Корзина</h1>
+        <div id="cart-items" class="cart-items"></div>
+        <div id="cart-empty" class="empty-message" hidden>
+          <p>Корзина пока пуста.</p>
+          <a class="button" href="catalog.html">Перейти в каталог</a>
+        </div>
+        <section id="cart-summary" class="cart-summary" hidden>
+          <h2>Итого: <span id="cart-total">0 руб.</span></h2>
+          <div class="cart-summary__actions">
+            <button id="clear-cart" class="button button--danger" type="button">
+              Очистить корзину
+            </button>
+            <a class="button" href="order.html">Оформить заявку</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">Учебный проект</div>
+    </footer>
+  </body>
 </html>
